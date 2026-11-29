@@ -197,14 +197,21 @@
     <!-- Why Libuipc. -->
     <div class="columns is-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3">Why Libuipc</h2>
+        <h2 class="title is-3" id="why-libuipc">Why Libuipc</h2>
 
         <div class="content has-text-justified">
           <ul>
             <li><strong>Easy & Powerful</strong>: Libuipc offers an intuitive and unified approach to creating and accessing vivid simulation scenes, supporting a variety of objects and constraints that can be easily added.</li>
             <li><strong>Fast & Robust</strong>: Libuipc is designed to run fully in parallel on the GPU, achieving high performance and enabling large-scale simulations. It features a robust and accurate frictional contact model that effectively handles complex frictional scenarios without penetration.</li>
             <li><strong>High Flexibility</strong>: Libuipc provides APIs in both Python and C++ and supports both Linux and Windows systems.</li>
-            <li><strong>Fully Differentiable</strong>: Libuipc provides differentiable simulation APIs for backward optimizations. (Coming Soon)</li>
+            <li>
+              <strong>Differentiable simulation</strong> lets you fit rest shapes, material properties,
+              friction coefficients, initial states, and joint controls to observations across a trajectory.
+              The CUDA backend computes gradients through supported contact and joints in coupled FEM
+              and affine-body scenes. Get started with the
+              <a href="https://spirimirror.github.io/libuipc-doc/tutorial/differentiable_simulation/">PyTorch tutorial</a>
+              or the <a href="https://spirimirror.github.io/libuipc-doc/tutorial/differentiable_native/">native C++ and NumPy guide</a>.
+            </li>
           </ul>
         </div>
 
@@ -223,15 +230,44 @@
     <!-- Key Features. -->
     <div class="columns is-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3">Key Features</h2>
+        <h2 class="title is-3" id="key-features">Key Features</h2>
 
-        <div class="content has-text-justified">
+        <div class="content">
           <ul>
-            <li>Finite Element-Based Deformable Simulation</li>
-            <li>Rigid & Soft Body Strong Coupling Simulation</li>
-            <li>Penetration-Free & Accurate Frictional Contact Handling</li>
-            <li>User Scriptable Animation Control</li>
-            <li>Fully Differentiable Simulation (Diff-Sim Coming Soon)</li>
+            <li>
+              The <strong>coupled rigid and deformable solver</strong> advances affine bodies (ABD),
+              volumetric FEM, cloth, and rods in one implicit solve. Material models include elasticity,
+              directional cloth stretch and shear, and shell and rod bending.
+            </li>
+            <li>
+              <strong>Differentiable simulation</strong> computes gradients on the GPU through coupled
+              FEM and affine-body trajectories with standard IPC contact, friction, and joints. See the
+              <a href="https://spirimirror.github.io/libuipc-doc/specification/differentiable_parameters/">supported models and parameters</a>
+              and <a href="https://github.com/spiriMirror/libuipc-samples/tree/main/examples/backward">backward examples</a>.
+            </li>
+            <li>
+              <strong>Frictional contact</strong> uses continuous collision detection to maintain
+              separation from valid initial configurations. Choose standard IPC or augmented Lagrangian
+              IPC (AL-IPC) for forward simulation and set friction and stiffness per contact group pair.
+            </li>
+            <li>
+              <strong>Articulated scenes</strong> support fixed, spherical, revolute, and prismatic joints
+              and scripted motion. Revolute and prismatic joints support limits and drives.
+            </li>
+            <li>
+              <strong>GPU collision detection and solving</strong> use stackless BVHs, GPU PCG,
+              CUDA Graphs, and the StiffGIPC multilevel additive Schwarz (MAS) preconditioner.
+            </li>
+            <li>
+              <strong>C++20 and Python scene APIs</strong> support mesh and URDF import, scene setup,
+              animation, and simulation output. Explore the
+              <a href="https://github.com/spiriMirror/libuipc-samples/tree/main/examples/forward">forward examples</a>.
+            </li>
+            <li>
+              <strong>Blender integration</strong> lets you set up and bake coupled scenes, then play
+              the results using Blender's mesh cache. See the
+              <a href="https://spirimirror.github.io/libuipc-doc/build_install/blender/">Blender extension guide</a>.
+            </li>
           </ul>
         </div>
       </div>
@@ -241,16 +277,52 @@
     <!-- News. -->
     <div class="columns is-centered">
       <div class="column is-full-width">
-        <h2 class="title is-3">News</h2>
-        <div class="content has-text-justified">
+        <h2 class="title is-3" id="news">News</h2>
+        <div class="content">
           <ul>
-            <li>[2026-08-24] We preliminarily optimized the CUDA backend, improving the framework's simulation performance across the board — and Libuipc v1.0 will be ready soon!</li>
-            <li>[2026-03-29] We thank <a href="https://genesis-embodied-ai.github.io/">Genesis AI</a> for their contributions to supporting <a href="https://arxiv.org/abs/2512.12151">AL-IPC</a> (Augmented Lagrangian IPC, from Juntian) integration in libuipc, developing a comprehensive Minimal Coordinate Articulated Joint System (ExternalArticulationConstraint) for affine bodies, and restructuring the CI packaging pipeline using CIBuildWheel for cross-platform PyPI wheel distribution.</li>
-            <li>[2026-02-13] Libuipc now supports <a href="https://www.cursor.com/">Cursor</a> AI-assisted development! Check out <code>.cursor/</code> for built-in commands (build, test, commit, PR workflows) and rules (C++ style, project structure, commit conventions).</li>
-            <li>[2026-02-07] UIPC now supports PyPI install with <code>pip install pyuipc</code>. For the early test version, we support Win/Linux, Python 3.10&ndash;3.13 with CUDA 12.8.</li>
-            <li>[2025-11-01] The prototype implementation of Libuipc has been open-sourced (<a href="https://github.com/KemengHuang/Stiff-GIPC">source code</a>) and serves as the performance benchmark for comparisons with our paper.</li>
-            <li>[2025-05-23] <a href="https://dl.acm.org/doi/10.1145/3735126">StiffGIPC</a> is presented at Siggraph 2025, and Libuipc v1.0.0 will be released soon!</li>
-            <li>[2024-11-25] Libuipc v0.9.0 (Alpha) is published! We are excited to share our work with the community. This is a preview version, if you have any feedback or suggestions, please feel free to contact us! <a href="https://github.com/spiriMirror/libuipc/issues">Issues</a> and <a href="https://github.com/spiriMirror/libuipc/pulls">PRs</a> are welcome!</li>
+            <li class="has-text-danger-dark">
+              [<time datetime="2026-11-29">2026-11-29</time>] <strong class="has-text-danger-dark">Libuipc v1.0.0 is complete.</strong>
+              The differentiable CUDA backend for coupled FEM and affine bodies has landed on <code class="has-text-danger-dark">main</code>.
+            </li>
+            <li>
+              [<time datetime="2026-11-24">2026-11-24</time>] Many thanks to
+              <a href="https://www.nvidia.cn/">NVIDIA</a> for contributing the CUDA optimizations in PRs #512&ndash;#517.
+              Their work substantially improved libuipc's end-to-end simulation performance.
+            </li>
+            <li>[<time datetime="2026-08-24">2026-08-24</time>] We preliminarily optimized the CUDA backend, improving the framework's simulation performance across the board.</li>
+            <li>
+              [<time datetime="2026-03-29">2026-03-29</time>] We thank <a href="https://genesis-embodied-ai.github.io/">Genesis AI</a>
+              for their contributions to supporting <a href="https://arxiv.org/abs/2512.12151">AL-IPC</a> (Augmented Lagrangian IPC,
+              from Juntian) integration in libuipc, developing a comprehensive Minimal Coordinate Articulated Joint
+              System (ExternalArticulationConstraint) for affine bodies, and restructuring the CI packaging pipeline
+              using CIBuildWheel for cross-platform PyPI wheel distribution.
+            </li>
+            <li>
+              [<time datetime="2026-02-13">2026-02-13</time>] Libuipc now supports
+              <a href="https://www.cursor.com/">Cursor</a> AI-assisted development! Check out <code>.cursor/</code>
+              for built-in commands (build, test, commit, PR workflows) and rules (C++ style, project structure,
+              commit conventions).
+            </li>
+            <li>
+              [<time datetime="2026-02-07">2026-02-07</time>] UIPC now supports <a href="https://pypi.org/project/pyuipc/">PyPI</a>
+              install with <code>pip install pyuipc</code>. For the early test version, we support Win/Linux,
+              Python 3.10&ndash;3.13 with CUDA 12.8.
+            </li>
+            <li>
+              [<time datetime="2025-11-01">2025-11-01</time>] The prototype implementation of Libuipc has been
+              open-sourced (<a href="https://github.com/KemengHuang/Stiff-GIPC">source code</a>) and serves as the
+              performance benchmark for comparisons with our paper.
+            </li>
+            <li>
+              [<time datetime="2025-05-23">2025-05-23</time>] The SIGGRAPH 2025 paper on StiffGIPC was published
+              in ACM Transactions on Graphics. See the <a href="https://dl.acm.org/doi/10.1145/3735126">paper</a>.
+            </li>
+            <li>
+              [<time datetime="2024-11-25">2024-11-25</time>] Libuipc v0.9.0 (Alpha) is published! We are excited to
+              share our work with the community. This is a preview version, if you have any feedback or suggestions,
+              please feel free to contact us! <a href="https://github.com/spiriMirror/libuipc/issues">Issues</a> and
+              <a href="https://github.com/spiriMirror/libuipc/pulls">PRs</a> are welcome!
+            </li>
           </ul>
         </div>
       </div>
@@ -275,6 +347,16 @@
       month = may,
       articleno = {31},
       numpages = {20}
+}
+
+@misc{diffgipc2026,
+      title = {DiffGIPC: Differentiable Mixed-Coordinate Contact Mechanics on GPU},
+      author = {Kemeng Huang and Bowen Ren and Xinyu Lu and Minchen Li and Taku Komura},
+      year = {2026},
+      eprint = {2610.19091},
+      archivePrefix = {arXiv},
+      primaryClass = {cs.GR},
+      url = {https://arxiv.org/abs/2610.19091}
 }
 
 @article{gipc2024,
